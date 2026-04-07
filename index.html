@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>🎨オールインワン ダッシュボード</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div class="container mx-auto p-4 lg:p-8">
+            <h1 class="mb-8 border-b-4 border-indigo-500 pb-2 text-4xl font-bold text-gray-800">
+                ✨ My Productivity Dashboard ✨
+            </h1>
+
+            <div class="dashboard-card mb-8 bg-indigo-600 p-8 text-center text-white shadow-xl">
+                <div
+                    id="current-time"
+                    class="font-mono text-6xl font-extrabold tracking-tight sm:text-7xl md:text-8xl"
+                >
+                    --:--:--
+                </div>
+                <div id="current-date" class="mt-2 text-xl font-light md:text-2xl">
+                    日付を読み込み中...
+                </div>
+            </div>
+
+            <div class="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+                <div class="dashboard-card col-span-full p-6 lg:col-span-1">
+                    <h2 class="mb-4 border-b pb-2 text-2xl font-semibold text-gray-700">
+                        🌍 天気予報 (三宮)
+                    </h2>
+                    <div
+                        id="weather-display"
+                        class="rounded-xl border border-gray-200 bg-gray-50 p-4 text-center"
+                    >
+                        <p class="text-gray-500">天気情報を読み込んでいます...</p>
+                    </div>
+                    <p class="mt-4 text-xs text-gray-400">
+                        ※ API接続に失敗した場合は、ローカル実行環境やネットワーク状態を確認してください。
+                    </p>
+                </div>
+
+                <div
+                    class="dashboard-card col-span-full flex flex-col items-center p-6 lg:col-span-1"
+                >
+                    <h2 class="mb-6 text-2xl font-semibold text-gray-700">
+                        🍅 ポモドーロ タイマー
+                    </h2>
+                    <div class="mb-8 text-center">
+                        <div id="timer-display" class="font-mono text-8xl font-bold text-indigo-700">
+                            25:00
+                        </div>
+                        <p id="timer-mode" class="mt-2 text-xl text-red-500">🔴 作業モード</p>
+                    </div>
+                    <div class="flex w-full max-w-xs flex-col gap-3 sm:flex-row">
+                        <button
+                            id="start-button"
+                            class="w-full rounded-lg bg-green-500 px-8 py-3 font-semibold text-white shadow-md transition hover:bg-green-600"
+                        >
+                            開始
+                        </button>
+                        <button
+                            id="pause-button"
+                            class="w-full rounded-lg bg-yellow-500 px-8 py-3 font-semibold text-white shadow-md transition hover:bg-yellow-600 disabled:cursor-not-allowed disabled:opacity-50"
+                            disabled
+                        >
+                            一時停止
+                        </button>
+                        <button
+                            id="reset-button"
+                            class="w-full rounded-lg bg-red-500 px-8 py-3 font-semibold text-white shadow-md transition hover:bg-red-600"
+                        >
+                            リセット
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-6 lg:col-span-1">
+                    <div class="dashboard-card p-6">
+                        <h2 class="mb-3 text-2xl font-semibold text-gray-700">✨ 今日の名言</h2>
+                        <blockquote
+                            id="quote-display"
+                            class="border-l-4 border-indigo-400 pl-3 text-lg italic text-gray-600"
+                        >
+                            「行動することが、最も確実な学びである。」
+                        </blockquote>
+                        <p id="quote-source" class="mt-2 text-right text-sm text-gray-400">
+                            - 著者名
+                        </p>
+                    </div>
+
+                    <div class="dashboard-card p-6">
+                        <h2 class="mb-4 border-b pb-2 text-2xl font-semibold text-gray-700">
+                            📝 Todoリスト
+                        </h2>
+
+                        <div class="mb-4 flex space-x-2">
+                            <input
+                                type="text"
+                                id="todo-input"
+                                placeholder="新しいタスクを追加..."
+                                class="flex-grow rounded-lg border border-gray-300 p-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            />
+                            <button
+                                id="add-todo-button"
+                                class="rounded-lg bg-indigo-500 p-2 text-white transition hover:bg-indigo-600"
+                            >
+                                追加
+                            </button>
+                        </div>
+
+                        <ul id="todo-list" class="max-h-96 space-y-3 overflow-y-auto pr-2"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card p-6">
+                <h2 class="mb-4 border-b pb-2 text-2xl font-semibold text-gray-700">
+                    🎶 音楽再生プレイヤー
+                </h2>
+                <div class="flex flex-col gap-6 lg:flex-row">
+                    <div class="flex flex-col items-center lg:w-1/3">
+                        <img
+                            id="album-art"
+                            src="https://via.placeholder.com/300x300?text=Album+Art"
+                            alt="Album Art"
+                            class="mb-4 h-auto w-full max-w-xs rounded-lg shadow-md"
+                        />
+                        <h3 id="current-song-title" class="mb-1 text-center text-xl font-bold text-gray-800">
+                            曲を選択してください
+                        </h3>
+                        <p id="current-artist" class="mb-6 text-center text-md text-indigo-600">
+                            アーティスト名
+                        </p>
+
+                        <div class="w-full max-w-xs p-2">
+                            <p class="mb-2 text-sm text-gray-500">🔊 Visualizer</p>
+                            <div id="visualizer" aria-hidden="true"></div>
+                        </div>
+                    </div>
+
+                    <div class="lg:w-2/3">
+                        <div class="mb-6 flex items-center justify-center space-x-6">
+                            <button
+                                id="prev-button"
+                                class="text-3xl text-gray-500 transition hover:text-indigo-600 disabled:opacity-30"
+                                title="前の曲"
+                            >
+                                ⏮️
+                            </button>
+                            <button
+                                id="play-pause-button"
+                                class="text-5xl text-indigo-600 transition hover:scale-110 hover:text-indigo-800"
+                                title="再生/一時停止"
+                            >
+                                ▶️
+                            </button>
+                            <button
+                                id="next-button"
+                                class="text-3xl text-gray-500 transition hover:text-indigo-600 disabled:opacity-30"
+                                title="次の曲"
+                            >
+                                ⏭️
+                            </button>
+                        </div>
+
+                        <div class="mb-6 flex flex-wrap justify-center gap-4">
+                            <button
+                                id="random-button"
+                                class="rounded-full border border-gray-300 px-4 py-2 transition hover:bg-gray-100"
+                            >
+                                🎲 ランダム再生
+                            </button>
+                            <button
+                                id="loop-button"
+                                class="rounded-full border border-gray-300 px-4 py-2 transition hover:bg-gray-100"
+                            >
+                                🔁 ループ
+                            </button>
+                            <button
+                                id="shuffle-button"
+                                class="rounded-full border border-gray-300 px-4 py-2 transition hover:bg-gray-100"
+                            >
+                                🔀 シャッフル
+                            </button>
+                        </div>
+
+                        <h4 class="mb-2 border-b pb-1 text-lg font-semibold text-gray-700">
+                            📖 プレイリスト
+                        </h4>
+                        <div
+                            id="playlist-container"
+                            class="max-h-60 space-y-1 overflow-y-auto rounded-lg bg-gray-50 p-2"
+                        ></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="script.js"></script>
+    </body>
+</html>
